@@ -76,6 +76,8 @@ future after you graduate.
    What is the average delay between an order being inserted into
    PostgreSQL (`received_at`) and arriving in ClickHouse
    (`processed_at`)? What does this tell you about the pipeline?
+   
+   **138.97 seconds. This means that records spend longer moving through Kafka.**
 
 4. **Inspect the replication slot.** Debezium creates a PostgreSQL
    replication slot to track its position in the WAL. Inspect it:
@@ -89,7 +91,14 @@ future after you graduate.
    (Hint: Start your research by searching for "PostgreSQL replication slot WAL accumulation".)
 
 ---
-   *Type your response to the question here:*
+   The active status changes from 'f' to 't'
+
+   Risks posed:
+
+   **-Disk exhaustion and outage:** Postgres SQl cannot write new WAL records once the partioning holding hits 100% capacity
+
+   **-Difficult Recovery:** A disk-full crash leaves the primary unable to restart cleanly because crash recovery itself requires free disk space to write new WAL segments.
+   
 
 ---
 
