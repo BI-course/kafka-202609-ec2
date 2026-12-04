@@ -65,6 +65,8 @@ future after you graduate.
 
 **Link to the video:**
 
+https://youtu.be/0dITJIP7AUQ
+
 ---
 
 ## Data Engineering Exercises
