@@ -3,6 +3,7 @@
 ## Student Details and Individual Member Contributions
 
 **Name of the team on GitHub Classroom:**
+202609-EC2
 
 **Member 1:**
 
@@ -16,9 +17,14 @@
 
 | **Details**                                                                                                                           | **Comment** |
 |:--------------------------------------------------------------------------------------------------------------------------------------|:------------|
-| **Student ID**                                                                                                                        |             |
-| **Name**                                                                                                                              |             |
-| **What part of the lab did you personally<br/>contribute to (provide a link to the<br/>branch(es)), and what did you learn from it?** |             |
+| **Student ID**                                                                                                                        | 150345      |
+| **Name**                                                                                                                              | Collins Njuguna |
+| **Modify the transformation** | Completed |
+| **Write an analytical query** | Completed |
+
+**Contribution and learning:** I added the computed `item_category` field to the transformer. It classifies known items as vegetable-, meat-, or fish-based, normalizes item names, and labels unrecognized items “Other Dishes.” I verified the value is stored in ClickHouse. I also wrote and ran a ClickHouse CLI aggregation using `GROUP BY`, `sum`, and `ORDER BY` to identify the item with the highest total quantity ordered. I learned that a computed field must be represented in both the transformer insert and ClickHouse schema, and that aggregation queries answer business questions.
+
+Branch: [modify-transformation](https://github.com/150345/kafka-202609-ec2/tree/modify-transformation)
 
 **Member 3:**
 
@@ -71,6 +77,21 @@ future after you graduate.
 2. **Write an analytical query.** Using the ClickHouse CLI, write a
    query that answers: "Which item has the highest total quantity
    ordered?" Use `GROUP BY` and `ORDER BY`.
+
+   ```sql
+   SELECT
+       item,
+       sum(order_quantity) AS total_quantity
+   FROM orders FINAL
+   GROUP BY item
+   ORDER BY total_quantity DESC, item ASC
+   LIMIT 1;
+   ```
+
+   **Answer:** At the time of checking, Omena has the highest total quantity
+   ordered, with 1,407 units. The FINAL modifier reads the current
+   version of rows from the ReplacingMergeTree table before aggregation;
+   the totals may change as new orders arrive.
 
 3. **Measure pipeline latency.** Run the latency query from Part 3, Step 5.
    What is the average delay between an order being inserted into
