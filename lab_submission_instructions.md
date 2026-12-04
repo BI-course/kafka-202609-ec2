@@ -7,11 +7,11 @@
 
 **Member 1:**
 
-| **Details**                                                                                                                           | **Comment** |
+| **Details**                                                                                                                           | **Completed** |
 |:--------------------------------------------------------------------------------------------------------------------------------------|:------------|
-| **Student ID**                                                                                                                        |             |
-| **Name**                                                                                                                              |             |
-| **What part of the lab did you personally<br/>contribute to (provide a link to the<br/>branch(es)), and what did you learn from it?** |             |
+| **Student ID** | 151956 |
+| **Name** | Clinton Gikonyo |
+| **What part of the lab did you personally<br/>contribute to (provide a link to the<br/>branch(es)), and what did you learn from it?** | 3, 4 & 5.<br/>I contributed to the Part 3 data-engineering lab by documenting the pipeline latency result and investigating the Debezium replication slot and Kafka pipeline. I learned how CDC moves PostgreSQL changes through Kafka, why inactive replication slots can retain WAL, and how to use container logs and health checks to troubleshoot services. My work is on the [lab-submission-answers branch](https://github.com/BI-course/kafka-202609-ec2/tree/lab-submission-answers). |
 
 **Member 2:**
 
